@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-950: #050d1a;
+  --navy-900: #0a1628;
+  --navy-800: #0f2040;
+  --navy-700: #162d58;
+  --navy-600: #1e3a6e;
+  --gold-400: #e8c97a;
+  --gold-500: #d4a853;
+  --gold-600: #c9a84c;
+  --gold-700: #a8893a;
+  --white: #f0f4f8;
+  --muted: #8a9bb0;
+  --red-500: #e53e3e;
+  --red-600: #c0392b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--navy-900);
+  color: var(--white);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--navy-600);
+  border-radius: 2px;
+}
+
+/* Gold shimmer keyframe */
+@keyframes gold-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 1; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+@keyframes playing-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease forwards;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 50%, var(--gold-400) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-shimmer {
+  background: linear-gradient(135deg, var(--gold-700) 0%, var(--gold-400) 40%, var(--gold-500) 60%, var(--gold-700) 100%);
+  background-size: 200% auto;
+  animation: gold-shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-navy {
+  background: linear-gradient(135deg, var(--navy-800) 0%, rgba(22, 45, 88, 0.6) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  backdrop-filter: blur(4px);
+  transition: all 0.25s ease;
+}
+
+.card-navy:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  background: linear-gradient(135deg, var(--navy-700) 0%, rgba(30, 58, 110, 0.8) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 16px rgba(201, 168, 76, 0.1);
+}
+
+.card-navy:active {
+  transform: translateY(0px);
+}
+
+.card-navy.active {
+  border-color: var(--gold-500);
+  background: linear-gradient(135deg, rgba(30, 58, 110, 0.9) 0%, rgba(22, 45, 88, 0.95) 100%);
+  box-shadow: 0 0 0 1px var(--gold-600), 0 8px 32px rgba(201, 168, 76, 0.2), inset 0 1px 0 rgba(232, 201, 122, 0.1);
+}
+
+.divider-gold {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-600) 30%, var(--gold-500) 50%, var(--gold-600) 70%, transparent 100%);
+  opacity: 0.5;
+}
+
+.playing-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gold-500);
+  animation: playing-wave 0.8s ease-in-out infinite;
+}
+
+.playing-bar:nth-child(2) { animation-delay: 0.15s; }
+.playing-bar:nth-child(3) { animation-delay: 0.3s; }
+.playing-bar:nth-child(4) { animation-delay: 0.45s; }
+
+.btn-stop {
+  background: linear-gradient(135deg, rgba(197, 48, 48, 0.2) 0%, rgba(192, 57, 43, 0.3) 100%);
+  border: 1px solid rgba(229, 62, 62, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-stop:hover {
+  background: linear-gradient(135deg, rgba(197, 48, 48, 0.4) 0%, rgba(192, 57, 43, 0.5) 100%);
+  border-color: var(--red-500);
+  box-shadow: 0 0 16px rgba(229, 62, 62, 0.3);
+}
+
+.btn-stop:active {
+  transform: scale(0.97);
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+}
+
+.anchor-icon {
+  filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.4));
 }
